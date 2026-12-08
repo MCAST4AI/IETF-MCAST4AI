@@ -1,0 +1,8 @@
+The meeting recording can be found at:
+https://ietf.webex.com/recordingservice/sites/ietf/recording/playback/bc6f9a0641244ec38cf866e8d6ee0bd5
+
+Key takeaways from the meeting are summarized below:
+1)A real gap exists. Standard multicast protocols (PIM-SM, BIER, etc.) replicate packets but cannot perform in-network reduction—they cannot aggregate the differential data streams required by All-Reduce, and ACK aggregation remains an unsolved transport-layer issue. This interactivity gap is fundamental.
+2)Congestion control is mandatory, and retransmission-based reliability cannot meet microsecond budgets. ECN/INT-style mechanisms to throttle senders before drops occur are needed; packet loss and retransmission are incompatible with the ~20 microsecond synchronization granularity required by GPUs. FEC and duplicate-over-divergent-paths were discussed as alternatives, with trade-offs.
+3)Data plane and control plane must be considered separately. Control-plane extension appears feasible, while no current data plane fully addresses the requirements. The comparison in draft-mcbride-mcast4ai-p2mp-mechanism-evaluation should define its terms, add transport-layer rows, and separate data plane from control plane.
+4)Open questions remain: whether collectives benefit from multicast at all (published evidence is lacking in both directions), whether BIER or any new data plane is realistic in DC silicon and NICs, and how much reliability is actually needed.
